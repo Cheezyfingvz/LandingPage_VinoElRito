@@ -1,49 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-[#050505] text-neutral-300 font-sans tracking-[0.15em] overflow-x-hidden antialiased;
   }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: 'Cinzel', serif;
-  }
-
-  .text-gradient-gold {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-light via-gold-DEFAULT to-gold-dark;
-    background-size: 200% auto;
-  }
-  
-  .shimmer-text {
-    @apply text-gradient-gold animate-fade-in-shimmer;
-  }
-
-  .reveal-hidden {
-    opacity: 0;
-    transform: translateY(40px);
-    filter: blur(10px);
-  }
-
-  .reveal-visible {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0px);
-    transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1), transform 1.8s cubic-bezier(0.16, 1, 0.3, 1), filter 1.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .clip-mask-bottom {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  }
-  
   .overflow-hidden-mask {
     overflow: hidden;
-    padding-bottom: 0.5em; /* Prevent descender cutoffs */
+    padding-bottom: 0.5em;
   }
 
   .noise-overlay {
@@ -59,7 +31,6 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   }
 
-  /* Ultra refined scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
   }
@@ -72,5 +43,73 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #333333;
+  }
+
+  .clip-reveal {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    transition: clip-path 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .clip-reveal.is-revealed {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  @keyframes border-glow-pulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(189, 166, 122, 0.03); border-color: rgba(189, 166, 122, 0.05); }
+    50% { box-shadow: 0 0 24px rgba(189, 166, 122, 0.12); border-color: rgba(189, 166, 122, 0.15); }
+  }
+
+  .animate-border-glow-pulse {
+    animation: border-glow-pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes node-bounce {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .animate-node-bounce {
+    animation: node-bounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .animate-mask-up,
+    .animate-blur-fade,
+    .animate-reveal-up,
+    .animate-slow-zoom,
+    .animate-marquee,
+    .animate-node-bounce,
+    .animate-border-glow-pulse {
+      animation: none;
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+
+    .clip-reveal,
+    .clip-reveal.is-revealed {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      transition: none;
+    }
+
+    .noise-overlay {
+      display: none;
+    }
   }
 }

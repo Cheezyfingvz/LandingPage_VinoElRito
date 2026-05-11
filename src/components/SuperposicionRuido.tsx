@@ -1,4 +1,4 @@
-export default function NoiseOverlay() {
+export default function SuperposicionRuido() {
   return (
     <div className="noise-overlay"></div>
   );
